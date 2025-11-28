@@ -1,0 +1,29 @@
+CREATE DATABASE Library;
+
+CREATE SCHEMA `Library2` DEFAULT CHARACTER SET utf8 ;
+
+SHOW VARIABLES WHERE Variable_Name LIKE '%dir%';
+
+CREATE DATABASE Library3;
+
+Drop Database Library2
+
+mysqldump -uroot -p --databases sucos_vendas > C:\mysqladmin\sucos_vendas_full.sql
+
+mysqldump -uroot -p --databases sucos_vendas --tables notas_fiscais > C:\mysqladmin\sucos_vendas_tab_notas_fiscais.sql
+
+mysqldump -uroot -p --databases sucos_vendas --ignore-table=sucos_vendas.notas_fiscais > C:\mysqladmin\sucos_vendas_ig_tab_notas_fiscais.sql
+
+mysqldump -uroot -p --databases sucos_vendas --no-create-db --no-create-info --complete-insert > C:\mysqladmin\sucos_vendas_somente_inserts.sql
+
+Drop Database sucos_vendas
+
+Create Database sucos_vendas
+
+mysql -uroot -p
+use sakila;
+select * from actor;
+exit
+
+
+mysql -uroot -p < sucos_vendas_full.sql
