@@ -1,0 +1,17 @@
+SELECT A.Nome_Do_Produto FROM tabela_de_produtos A
+
+SELECT A.Nome_Do_Produto, C.Quantidade
+FROM tabela_de_produtos A
+INNER JOIN itens_notas_fiscais C ON A.codigo_do_produto = C.codigo_do_produto
+
+SELECT B.Data_Venda, A.Nome_Do_Produto, C.Quantidade
+FROM tabela_de_produtos A
+INNER JOIN itens_notas_fiscais C ON A.codigo_do_produto = C.codigo_do_produto
+INNER JOIN notas_fiscais B ON C.Numero = B.Numero
+
+SELECT YEAR(Data_Venda) AS Ano, A.Nome_Do_Produto, SUM(C.Quantidade)
+FROM tabela_de_produtos A
+INNER JOIN itens_notas_fiscais C ON A.codigo_do_produto = C.codigo_do_produto
+INNER JOIN notas_fiscais B ON C.Numero = B.Numero
+GROUP BY A.Nome_Do_Produto, YEAR(Data_Venda)
+ORDER BY A.Nome_Do_Produto, YEAR(Data_Venda)

@@ -1,0 +1,22 @@
+criacao_esquema.sql
+Carga_Tabelas_Cadastrais.sql
+Carga_Notas_01.sql
+Carga_Notas_02.sql
+Carga_Notas_03.sql
+Carga_Itens_Notas_01.sql
+Carga_Itens_Notas_02.sql
+Carga_Itens_Notas_03.sql
+Carga_Itens_Notas_04.sql
+Carga_Itens_Notas_05.sql
+Carga_Itens_Notas_06.sql
+Carga_Itens_Notas_07.sql
+
+net stop mysql80
+net start mysql80
+
+SHOW GLOBAL STATUS LIKE 'Created_tmp_disk_tables';
+SHOW GLOBAL STATUS LIKE 'Created_tmp_tables';
+
+SHOW GLOBAL VARIABLES LIKE 'tmp_table_size';
+
+SET GLOBAL tmp_table_size = 208003328;
